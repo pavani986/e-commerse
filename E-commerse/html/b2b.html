@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>B2B Portal — UniMarket</title>
+ <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Navbar (Bootstrap) -->
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="index.html" class="brand">UniMarket</a>
+    <nav class="main-nav">
+      <a href="index.html">Home</a>
+      <a href="b2c.html">B2C</a>
+      <a href="b2b.html" class="active">B2B</a>
+      <a href="c2c.html">C2C</a>
+      <a href="c2b.html">C2B</a>
+    </nav>
+  </div>
+</header>
+  <main class="container page">
+    <h2>B2B: Bulk Products & Quotes</h2>
+
+    <div class="card">
+      <p>Our platform supports bulk pricing. Select a product and request a custom quote for large quantities.</p>
+    </div>
+
+    <div class="grid" id="b2b-products"></div>
+
+    <section class="card">
+      <h3>Submit Bulk Request</h3>
+      <form id="bulk-form">
+        <label>Company name <input name="company" required /></label>
+        <label>Contact email <input name="email" type="email" required /></label>
+        <label>Product ID (e.g. from product list) <input name="productId" required /></label>
+        <label>Quantity <input name="qty" type="number" min="10" required /></label>
+        <label>Message <textarea name="message"></textarea></label>
+        <div><button class="btn primary" type="submit">Request Quote</button></div>
+      </form>
+      <div id="bulk-response" class="muted"></div>
+    </section>
+
+    <section class="card">
+      <h3>Received Quotes (simulated)</h3>
+      <div id="quotes-list" class="muted">No quotes yet.</div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer"><div class="container">© UniMarket</div></footer>
+
+  <script src="app.js"></script>
+  <script>
+    renderB2BProducts();
+
+    document.getElementById('bulk-form').addEventListener('submit', function(e){
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const req = {
+        id: 'Q' + Date.now(),
+        company: fd.get('company'),
+        email: fd.get('email'),
+        productId: fd.get('productId'),
+        qty: parseInt(fd.get('qty')),
+        message: fd.get('message'),
+        created: new Date().toISOString()
+      };
+      saveBulkRequest(req);
+      document.getElementById('bulk-response').textContent = 'Quote request submitted. A vendor will contact you (simulated).';
+      renderQuotes();
+      e.target.reset();
+    });
+
+    renderQuotes();
+  </script>
+</body>
+</html>
