@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>C2C Marketplace — UniMarket</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">UniMarket</a>
+      <nav class="main-nav">
+        <a href="index.html">Home</a>
+        <a href="b2c.html">B2C</a>
+        <a href="b2b.html">B2B</a>
+        <a href="c2c.html" class="active">C2C</a>
+        <a href="c2b.html">C2B</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container page">
+    <h2>C2C — Buy & Sell (Individuals)</h2>
+
+    <section class="card">
+      <h3>List an item for sale</h3>
+      <form id="list-form">
+        <label>Seller name <input name="seller" required /></label>
+        <label>Title <input name="title" required /></label>
+        <label>Description <textarea name="desc"></textarea></label>
+        <label>Price (INR) <input name="price" type="number" min="1" required /></label>
+        <label>Category <input name="category" /></label>
+        <div><button class="btn primary" type="submit">Publish Listing</button></div>
+      </form>
+      <div id="listing-response" class="muted"></div>
+    </section>
+
+    <section>
+      <h3>Available Listings</h3>
+      <div id="c2c-listings" class="grid"></div>
+    </section>
+
+    <section class="card">
+      <h3>Your Orders (simulated)</h3>
+      <div id="c2c-orders" class="muted">No orders yet.</div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="container">© UniMarket</div></footer>
+
+  <script src="app.js"></script>
+  <script>
+    // C2C interactions
+    document.getElementById('list-form').addEventListener('submit', function(e){
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const item = {
+        id: 'L' + Date.now(),
+        seller: fd.get('seller'),
+        title: fd.get('title'),
+        desc: fd.get('desc'),
+        price: parseFloat(fd.get('price')),
+        category: fd.get('category') || 'General',
+        created: new Date().toISOString()
+      };
+      addC2CListing(item);
+      document.getElementById('listing-response').textContent = 'Listing published.';
+      renderC2CListings();
+      e.target.reset();
+    });
+
+    renderC2CListings();
+    renderC2COrders();
+  </script>
+</body>
+</html>

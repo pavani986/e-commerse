@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>C2B — Services & Jobs — UniMarket</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">UniMarket</a>
+      <nav class="main-nav">
+        <a href="index.html">Home</a>
+        <a href="b2c.html">B2C</a>
+        <a href="b2b.html">B2B</a>
+        <a href="c2c.html">C2C</a>
+        <a href="c2b.html" class="active">C2B</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container page">
+    <h2>C2B — Businesses post work, freelancers bid</h2>
+
+    <section class="card">
+      <h3>Post a job (Business)</h3>
+      <form id="job-form">
+        <label>Company name <input name="company" required /></label>
+        <label>Contact email <input name="email" type="email" required /></label>
+        <label>Job title <input name="title" required /></label>
+        <label>Description <textarea name="desc"></textarea></label>
+        <label>Budget (INR) <input name="budget" type="number" /></label>
+        <div><button class="btn primary">Post Job</button></div>
+      </form>
+      <div id="job-response" class="muted"></div>
+    </section>
+
+    <section>
+      <h3>Open Jobs</h3>
+      <div id="jobs-list" class="grid"></div>
+    </section>
+
+    <section class="card">
+      <h3>Offer a Service (Freelancer)</h3>
+      <form id="service-form">
+        <label>Freelancer name <input name="freelancer" required /></label>
+        <label>Service title <input name="title" required /></label>
+        <label>Description <textarea name="desc"></textarea></label>
+        <label>Rate (INR) <input name="rate" type="number" required /></label>
+        <div><button class="btn">Publish Service</button></div>
+      </form>
+      <div id="service-response" class="muted"></div>
+    </section>
+
+    <section>
+      <h3>Services</h3>
+      <div id="services-list" class="grid"></div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer"><div class="container">© UniMarket</div></footer>
+
+  <script src="app.js"></script>
+  <script>
+    document.getElementById('job-form').addEventListener('submit', function(e){
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const job = {
+        id: 'J' + Date.now(),
+        company: fd.get('company'),
+        email: fd.get('email'),
+        title: fd.get('title'),
+        desc: fd.get('desc'),
+        budget: fd.get('budget'),
+        created: new Date().toISOString()
+      };
+      addJob(job);
+      document.getElementById('job-response').textContent = 'Job posted.';
+      renderJobs();
+      e.target.reset();
+    });
+
+    document.getElementById('service-form').addEventListener('submit', function(e){
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const svc = {
+        id: 'S' + Date.now(),
+        freelancer: fd.get('freelancer'),
+        title: fd.get('title'),
+        desc: fd.get('desc'),
+        rate: parseFloat(fd.get('rate')),
+        created: new Date().toISOString()
+      };
+      addService(svc);
+      document.getElementById('service-response').textContent = 'Service published.';
+      renderServices();
+      e.target.reset();
+    });
+
+    renderJobs();
+    renderServices();
+  </script>
+</body>
+</html>
